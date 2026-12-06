@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un Fantasma en el Sistema · Mapa</title>
+<meta name="description" content="Todo Un Fantasma en el Sistema en una sala de servidores: academia gratuita, cursos, apps, juegos, tienda y blog. Pulsa un rack y entra.">
+<link rel="canonical" href="https://ghostacademy.unfantasmaenelsistema.com/mapa/">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#070b0d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Un Fantasma en el Sistema">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Un Fantasma en el Sistema · Mapa">
+<meta property="og:description" content="Todo Un Fantasma en el Sistema en una sala de servidores: academia gratuita, cursos, apps, juegos, tienda y blog. Pulsa un rack y entra.">
+<meta property="og:url" content="https://ghostacademy.unfantasmaenelsistema.com/mapa/">
+<meta property="og:image" content="https://ghostacademy.unfantasmaenelsistema.com/mapa/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sala de servidores con un rack por cada área: academia, cursos, apps, juegos, tienda, artículos, YouTube y GitHub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Un Fantasma en el Sistema · Mapa">
+<meta name="twitter:description" content="Todo Un Fantasma en el Sistema en una sala de servidores: academia gratuita, cursos, apps, juegos, tienda y blog. Pulsa un rack y entra.">
+<meta name="twitter:image" content="https://ghostacademy.unfantasmaenelsistema.com/mapa/og.jpg">
+<style>
+:root{--bg:#070b0d;--bg2:#0d1519;--ink:#d8e6e2;--mut:#7e968f;--acc:#3dffb0;--acc2:#19c98a;--line:#1c2b2f;--warn:#ffb347}
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 40%,var(--bg2),var(--bg) 70%);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif;overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.7))}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#stage{z-index:1}
+.pkt{stroke-dasharray:10 150;animation:dash 3.4s linear infinite}
+.pkt.r{animation-direction:reverse}
+@keyframes dash{to{stroke-dashoffset:-160}}
+.sweep{animation:sweep 11s linear infinite}
+@keyframes sweep{from{transform:translate(0,0)}to{transform:translate(805px,465px)}}
+.strip{animation:strip 6s ease-in-out infinite}
+@keyframes strip{0%,100%{opacity:.15}50%{opacity:.5}}
+.bgpkt{stroke-dasharray:14 240;animation:bgd 7s linear infinite}
+@keyframes bgd{to{stroke-dashoffset:-254}}
+#swing{transform-box:fill-box;transform-origin:35% 95%}
+body.open #swing{animation:swing 2.4s ease-in-out infinite}
+@keyframes swing{0%,50%{transform:rotate(0)}66%{transform:rotate(-20deg) translateX(-4px)}73%{transform:rotate(26deg) translateX(14px)}84%,100%{transform:rotate(0)}}
+#spark{display:none}body.open #spark{display:block}
+.ring{transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 2.4s ease-out infinite}
+.ring.r2{animation-name:flash}
+@keyframes ring{0%,72%{opacity:0;transform:scale(.2)}74%{opacity:.95}100%{opacity:0;transform:scale(5)}}
+@keyframes flash{0%,72%{opacity:0;transform:scale(.3)}74%{opacity:1}86%,100%{opacity:0;transform:scale(2.4)}}
+.rack.on{animation:shake 2.4s infinite}
+@keyframes shake{0%,72%{transform:none}75%{transform:translate(3px,-1px)}78%{transform:translate(-2px,1px)}82%,100%{transform:none}}
+body.og header,body.og #hint,body.og #list,body.og #chips{display:none}
+body.og::after{display:none}
+.sm{display:none}
+.door{transform-box:fill-box;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.rack:hover .door{transform:scaleX(.6)}
+.rack.on .door{transform:scaleX(.07)}
+.inner{opacity:0;transition:opacity .6s}
+.rack.on .inner{opacity:.3}
+#listview{display:none}
+body.lv #stage,body.lv #hint,body.lv #chips,body.lv #list,body.lv aside{display:none}
+body.lv #listview{display:block;position:absolute;inset:0;overflow:auto;padding:96px 20px 48px;z-index:3}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;max-width:1240px;margin:0 auto}
+.card{background:rgba(10,18,22,.86);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;padding:16px 16px 12px;backdrop-filter:blur(6px)}
+.card h2{font:700 18px ui-monospace,Consolas,monospace;color:var(--c)}
+.card p{color:var(--mut);margin:4px 0 10px;font-size:14px}
+.card ul{list-style:none;padding:0;display:grid;gap:2px;margin:4px 0 8px}
+.card li a{color:var(--ink);text-decoration:none;display:block;padding:6px 8px;border-radius:8px}
+.card li a:hover{background:#ffffff12}
+.card li a small{display:block;color:var(--mut);font-size:12px}
+.card details{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.card summary{cursor:pointer;color:var(--c);font:600 13px ui-monospace,Consolas,monospace;padding:4px 0}
+#lvblog{max-width:1240px;margin:18px auto 0;text-align:center}
+#lvblog a{color:var(--acc)}
+#guide,#term{position:fixed;z-index:30}
+#guide{inset:0;background:rgba(2,6,8,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+#guide[hidden],#term[hidden]{display:none}
+.gbox{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:640px;width:100%;box-shadow:0 20px 60px #000}
+.gbox h2{font:700 22px ui-monospace,Consolas,monospace;color:var(--acc)}
+.gbox p{color:var(--mut);margin:6px 0 16px}
+.gclose{position:absolute;top:12px;right:12px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gopts button{text-align:left;background:#0a1216;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px;cursor:pointer;font:inherit}
+.gopts button:hover{border-color:var(--c);background:#101c22}
+.gopts b{display:block;font:700 15px ui-monospace,Consolas,monospace;color:var(--c)}
+.gopts span{color:var(--mut);font-size:13px}
+@media (max-width:520px){.gopts{grid-template-columns:1fr}}
+#term{left:50%;bottom:18px;transform:translateX(-50%);width:min(780px,96vw);height:min(380px,60vh);display:flex;flex-direction:column;background:rgba(3,9,7,.95);border:1px solid #1d5c45;border-radius:12px;box-shadow:0 0 40px #3dffb033,0 20px 60px #000;font:14px/1.5 Consolas,ui-monospace,monospace;color:#9dffd0}
+.tbar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid #123b2d;color:#5fbf97;font-size:12px}
+.tbar .btn{padding:2px 8px;font-size:12px}
+#tout{flex:1;overflow:auto;padding:10px 12px;white-space:pre-wrap;word-break:break-word}
+#tout .cmd{color:#e6fff4}#tout .err{color:#ff8a8a}#tout .dim{color:#5fbf97}
+.tin{display:flex;gap:8px;padding:8px 12px;border-top:1px solid #123b2d}
+.tin input{flex:1;background:transparent;border:0;color:#e6fff4;font:inherit;outline:0;min-width:0}
+@media (max-width:760px){.tin input{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.door,.inner{transition:none}}
+header{position:absolute;inset:0 0 auto 0;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;z-index:5;flex-wrap:wrap}
+h1{font:700 18px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.5px}
+h1 span{color:var(--acc)}
+h1 small{display:block;font:400 12px system-ui;color:var(--mut);letter-spacing:0;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center}
+input[type=search]{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;width:220px;font:inherit}
+input:focus,button:focus-visible,a:focus-visible,.rack:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:#04120c;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .5s}
+body.open #stage{transform:translateX(-200px) scale(.74)}
+svg#room{width:min(1100px,96vw);height:min(760px,82vh);overflow:visible}
+.rack{cursor:pointer;transition:opacity .25s,filter .25s}
+.rack:hover,.rack.on{filter:drop-shadow(0 0 14px var(--acc))}
+.rack.dim{opacity:.18}
+.rack.match{filter:drop-shadow(0 0 18px var(--warn))}
+.lbl{font:700 15px ui-monospace,Consolas,monospace;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.sub{font:12px system-ui;fill:var(--mut);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.led{animation:bl 2.2s infinite}
+@keyframes bl{0%,60%,100%{opacity:1}70%,90%{opacity:.15}}
+.ghost-fl{animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+#beam{opacity:0;transition:opacity .3s}
+body.tour #beam{opacity:1}
+aside{position:absolute;top:74px;right:0;bottom:0;width:min(380px,100vw);background:var(--bg2);border-left:1px solid var(--line);border-top:1px solid var(--line);border-radius:14px 0 0 0;padding:52px 22px 22px;transform:translateX(100%);transition:transform .45s;overflow:auto;z-index:6}
+body.open aside{transform:none}
+aside h2{font:700 22px ui-monospace,Consolas,monospace;color:var(--acc)}
+aside .tag{font:12px ui-monospace,Consolas,monospace;color:var(--mut);letter-spacing:1px;text-transform:uppercase}
+aside p.lead{margin:8px 0 16px;color:var(--mut)}
+aside ul{list-style:none;padding:0;display:grid;gap:8px}
+aside li a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+aside li a:hover{border-color:var(--acc);transform:translateX(3px)}
+aside li b{display:block}
+aside li span{color:var(--mut);font-size:13px}
+#close{position:absolute;top:14px;right:16px}
+#list{position:absolute;left:20px;bottom:14px;z-index:5;font-size:13px;color:var(--mut);max-width:60vw}
+#list summary{cursor:pointer}
+#list nav{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:6px;background:var(--bg2);padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+#list a{color:var(--ink)}
+#hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#a9c2bb;font-size:13px;pointer-events:none;z-index:6;text-shadow:0 1px 8px #000,0 0 3px #000}
+body.open #hint{display:none}
+aside li.gh{font:12px ui-monospace,Consolas,monospace;color:var(--acc);text-transform:uppercase;letter-spacing:1px;margin-top:10px}
+#flat .fh{color:var(--acc)}
+#chips{display:none;position:absolute;left:0;right:0;bottom:0;z-index:5;gap:8px;overflow-x:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%);scrollbar-width:none}
+#chips button{flex:none;display:flex;align-items:center;gap:7px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:600 13px ui-monospace,Consolas,monospace;cursor:pointer}
+#chips i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+@media (max-width:760px){
+ header{padding:10px 12px;gap:8px}
+ h1{font-size:15px} h1 small{display:none}
+ .tools{width:100%}
+ input[type=search]{flex:1;width:auto;min-width:0}
+ #stage,body.open #stage{inset:100px 0 74px 0;transform:none;opacity:1}
+ body.open #stage{bottom:56vh}
+ svg#room{width:100vw;height:100%}
+ .sub{display:none}
+ .lbl{font-size:27px;stroke-width:6px}
+ aside{top:auto;left:0;right:0;bottom:0;width:100%;height:56vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%);padding:54px 16px 24px;box-shadow:0 -10px 40px #000a}
+ body.open aside{transform:none}
+ #close{top:10px;right:12px}
+ #list,#hint{display:none}
+ #chips{display:flex}
+ body.open #chips{display:none}
+ .lg{display:none}.sm{display:inline}
+ body.lv #listview{padding-top:112px}
+ #term{height:52vh}
+}
+
+/* ---- EXTRAS: nuevo, vista previa, partículas, alerta, sonido ---- */
+.nw{display:inline-block;margin-left:8px;padding:1px 6px;border-radius:99px;background:#ff4d5e;color:#fff;font:700 10px ui-monospace,Consolas,monospace;letter-spacing:.5px;vertical-align:middle;animation:nwp 1.8s ease-in-out infinite}
+@keyframes nwp{50%{box-shadow:0 0 0 4px rgba(255,77,94,.0),0 0 10px 2px rgba(255,77,94,.7)}}
+.newtag{animation:nwp2 1.8s ease-in-out infinite}
+@keyframes nwp2{50%{opacity:.45}}
+#tip{position:fixed;z-index:7;pointer-events:none;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--acc,#3dffb0);border-radius:10px;padding:10px 12px;max-width:260px;font-size:13px;opacity:0;transition:opacity .15s;box-shadow:0 8px 30px #000a}
+#tip.on{opacity:1}
+#tip b{display:block;font:700 13px ui-monospace,Consolas,monospace;color:var(--acc,#3dffb0);margin-bottom:4px}
+#tip span{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tip i{display:block;margin-top:5px;font:11px system-ui;color:var(--mut);opacity:.7;font-style:normal}
+.part{animation:rise 5s linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}100%{transform:translate(var(--dx),-70px);opacity:0}}
+#bg{scale:1.06;translate:var(--bx,0) var(--by,0);transition:translate .25s ease-out}
+svg#room{translate:var(--rx,0) var(--ry,0);transition:translate .25s ease-out}
+body.alert::before{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,40,60,.05),rgba(255,20,40,.42));animation:alr .8s ease-in-out infinite}
+@keyframes alr{50%{opacity:.25}}
+body.alert #bg{filter:hue-rotate(200deg) saturate(2)}
+body.alert .rack{filter:drop-shadow(0 0 10px #ff4d5e)}
+#alertbar{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:8;background:#2a0a10;border:1px solid #ff4d5e;color:#ff8a96;padding:8px 16px;border-radius:99px;font:700 13px ui-monospace,Consolas,monospace;display:none;box-shadow:0 0 24px #ff4d5e66}
+body.alert #alertbar{display:block}
+#swing{pointer-events:auto;cursor:pointer}
+#sndBtn[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+@media (hover:none){#tip{display:none}}
+@media (max-width:760px){#sndBtn{padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){.part,.nw,.newtag,body.alert::before{animation:none}.part{display:none}#bg,svg#room{translate:none!important}}
+@media (prefers-reduced-motion:reduce){body.open #swing,.ring,.rack.on{animation:none}.led,.ghost-fl,.pkt,.sweep,.strip,.bgpkt{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>un<span>fantasma</span>enelsistema<small>Mapa del sistema · todo lo que hay, en una sala</small></h1>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Buscar un curso, app o juego…" aria-label="Buscar en el mapa" autocomplete="off">
+    <button class="btn ghost" id="guideBtn" aria-haspopup="dialog"><span class="lg">¿Por dónde empiezo?</span><span class="sm" aria-label="¿Por dónde empiezo?">?</span></button>
+    <button class="btn ghost" id="viewBtn" aria-label="Cambiar entre mapa y lista"></button>
+    <button class="btn ghost" id="sndBtn" aria-pressed="false" aria-label="Sonido desactivado" title="Sonido (apagado)">🔇</button>
+    <button class="btn" id="tourBtn">▶ Escaneo</button>
+  </div>
+</header>
+
+<svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="bgw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0c1a1f"/><stop offset=".6" stop-color="#070d10"/><stop offset="1" stop-color="#030506"/></linearGradient>
+    <radialGradient id="bgg" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#3dffb0" stop-opacity=".13"/><stop offset="1" stop-color="#3dffb0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="strip" x1="0" x2="1"><stop offset="0" stop-color="#cfeee6" stop-opacity="0"/><stop offset=".5" stop-color="#cfeee6" stop-opacity=".9"/><stop offset="1" stop-color="#cfeee6" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgw)"/>
+  <image id="bgimg" href="fondo.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="1600" height="900" fill="#03070a" opacity=".52"/>
+  <rect width="1600" height="900" fill="url(#bgg)"/>
+</svg>
+<div id="stage">
+<svg id="room" viewBox="-620 -440 1240 880" role="group" aria-label="Sala de servidores: cada rack es un área de la web">
+  <defs>
+    <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#17252a"/><stop offset="1" stop-color="#0c1519"/></linearGradient>
+    <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#22363c"/><stop offset="1" stop-color="#162327"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b4a50"/><stop offset=".08" stop-color="#26343a"/><stop offset=".5" stop-color="#1a262b"/><stop offset="1" stop-color="#111b20"/></linearGradient>
+    <linearGradient id="plate" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#46575e"/><stop offset=".12" stop-color="#2b3b41"/><stop offset="1" stop-color="#1b282d"/></linearGradient>
+    <linearGradient id="roof" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3a5058"/><stop offset="1" stop-color="#22343a"/></linearGradient>
+    <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#0a1114"/><circle cx="2.5" cy="2.5" r="1.1" fill="#26373d"/></pattern>
+    <pattern id="perf" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#0f2a2e"/><circle cx="4" cy="4" r="1.6" fill="#07161a"/></pattern>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+    <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3dffb0" stop-opacity=".22"/><stop offset="1" stop-color="#3dffb0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cfeee6" stop-opacity=".16"/><stop offset="1" stop-color="#cfeee6" stop-opacity="0"/></radialGradient>
+    <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="beamg" x1="0" x2="1"><stop offset="0" stop-color="#3dffb0" stop-opacity="0"/><stop offset=".5" stop-color="#3dffb0" stop-opacity=".55"/><stop offset="1" stop-color="#3dffb0" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g id="floor"></g>
+  <g id="racks"></g>
+  <g id="beam"><rect id="beamRect" x="-40" y="-440" width="80" height="880" fill="url(#beamg)"/></g>
+  <g id="spark" style="transform:translate(0,0);pointer-events:none"><circle class="ring" r="14" fill="none" stroke="#3dffb0" stroke-width="3"/><circle class="ring r2" r="7" fill="#fff"/></g>
+  <g id="ghost" style="transform:translate(-560px,200px);transition:transform 1s cubic-bezier(.3,.8,.3,1);pointer-events:none">
+    <g class="ghost-fl"><g id="swing"><image href="ghost.png" x="-88" y="-140" width="176" height="142"/></g></g>
+  </g>
+</svg>
+</div>
+
+<main id="listview" aria-label="Todas las áreas en lista"><div class="cards" id="cards"></div><p id="lvblog" hidden></p></main>
+
+<div id="guide" role="dialog" aria-modal="true" aria-labelledby="gT" hidden>
+  <div class="gbox"><button class="btn ghost gclose" aria-label="Cerrar">✕</button>
+    <h2 id="gT">¿Por dónde empiezo?</h2><p>Dime qué buscas y te llevo al rack adecuado.</p><div class="gopts" id="gopts"></div></div>
+</div>
+
+<div id="term" role="dialog" aria-label="Terminal" hidden>
+  <div class="tbar"><span>ghost@sistema — escribe <b>help</b></span><button class="btn ghost" id="tclose" aria-label="Cerrar terminal">✕ esc</button></div>
+  <div id="tout" aria-live="polite"></div>
+  <label class="tin"><span id="tps">ghost@sistema:~$</span><input id="tcmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Comando"></label>
+</div>
+
+<div id="tip" role="presentation"></div>
+<div id="alertbar">⚠ ALERTA · intruso en la sala · el fantasma lo tiene controlado</div>
+<div id="hint">Pulsa un rack · o usa el buscador · o lanza el escaneo</div>
+
+<nav id="chips" aria-label="Áreas del sistema"></nav>
+
+<details id="list"><summary>Ver como lista de enlaces</summary><nav id="flat"></nav></details>
+
+<aside id="panel" aria-live="polite">
+  <button class="btn ghost" id="close" aria-label="Cerrar panel">✕</button>
+  <div class="tag" id="pTag"></div>
+  <h2 id="pTitle"></h2>
+  <p class="lead" id="pLead"></p>
+  <ul id="pList"></ul>
+</aside>
+
+<script>
+/* ---- DATOS (en producción: un data.json aparte) ---- */
+const ACA="https://ghostacademy.unfantasmaenelsistema.com", WEB="https://www.unfantasmaenelsistema.com",
+      STORE="https://ghostore.unfantasmaenelsistema.com", ORG="https://github.com/unfantasmaenelsistema",
+      PG="https://unfantasmaenelsistema.github.io";
+/*DATA-START*/
+const RACKS=[{"id":"academy","n":"ACADEMY","t":"Ghost Academy","s":"Aprende gratis","lead":"La academia 100% gratuita: guías, laboratorios guiados, CTF, herramientas y recursos.","items":[["Portada de la academia","Toda la formación gratuita, por áreas","https://ghostacademy.unfantasmaenelsistema.com/","Empieza aquí"],["01 · Fundamentos","Guías de hardware, SO, redes, cloud e ITIL","https://ghostacademy.unfantasmaenelsistema.com/01_fundamentals.html","Áreas"],["02 · InfoSec","Conceptos de seguridad de la información","https://ghostacademy.unfantasmaenelsistema.com/02_infosec.html","Áreas"],["03 · Flujo de pentest","Metodología paso a paso","https://ghostacademy.unfantasmaenelsistema.com/03_pentest_workflow.html","Áreas"],["04 · Guided Labs","Laboratorios guiados paso a paso","https://ghostacademy.unfantasmaenelsistema.com/04_guided-labs.html","Áreas"],["05 · GhostLabs","Laboratorios propios","https://ghostacademy.unfantasmaenelsistema.com/05_ghostlabs.html","Áreas"],["06 · CTF Labs","Máquinas y retos para practicar","https://ghostacademy.unfantasmaenelsistema.com/06_ctf_labs.html","Áreas"],["07 · Media","Vídeo y material multimedia","https://ghostacademy.unfantasmaenelsistema.com/07_media.html","Áreas"],["08 · Dashboards","Paneles","https://ghostacademy.unfantasmaenelsistema.com/08_dashboards.html","Áreas"],["09 · Toolkit","Herramientas por categorías","https://ghostacademy.unfantasmaenelsistema.com/09_toolkit.html","Áreas"],["10 · Office","Ofimática","https://ghostacademy.unfantasmaenelsistema.com/10_office.html","Áreas"],["11 · Recursos","Cursos, simuladores, tests de certificación","https://ghostacademy.unfantasmaenelsistema.com/11_recursos.html","Áreas"],["12 · Examen","Evalúa lo aprendido y obtén diploma","https://ghostacademy.unfantasmaenelsistema.com/12_examen.html","Áreas"]]},{"id":"cursos","n":"CURSOS","t":"Cursos","s":"Rutas completas","lead":"Cursos largos con caso práctico, laboratorios y banderas propias.","items":[["GhostOSINT","OSINT + GEOSINT, 14 módulos con caso práctico","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/GhostOSINT/Curso/curso-ghostosint.html","Cursos de seguridad"],["GhostAD","Active Directory: pentesting y defensa","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/GhostAD/Curso/curso-ghostad.html","Cursos de seguridad"],["GhostOffensive","Pentesting con laboratorios propios","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/GhostOffensive/Curso/curso-ghostoffensive.html","Cursos de seguridad"],["GhostForensics","Análisis forense, 21 módulos","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/GhostForensics/Curso/curso-ghostforensics.html","Cursos de seguridad"],["GhostWiFi","Wi-Fi y BLE: análisis y defensa","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/GhostWiFi/Curso/curso-ghostwifi.html","Cursos de seguridad"],["Bug Bounty","Metodología con casos reales anonimizados","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/Curso-BugBounty/index.html","Cursos de seguridad"],["Manual de Burp Suite","21 capítulos con capturas reales","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/BurpSuite/Curso/curso-burp.html","Cursos de seguridad"],["CYD CyberSec Studio","Curso teórico-práctico de ciberseguridad","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/CYD-CyberSec-Studio/curso-cyd.html","Cursos de seguridad"],["RFID / NFC","Curso de RFID y NFC","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/RFID-NFC/curso-rfid.html","Cursos de seguridad"],["GhostGit","Git y GitHub con enfoque seguridad","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/GhostGit/Curso/curso-ghostgit.html","Sistemas y nube"],["GhostCloud","Docker, AWS y Azure","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/GhostCloud/Curso/curso-ghostcloud.html","Sistemas y nube"],["GhostLinux","Curso de Linux con laboratorio","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/GhostLinux/curso-ghostlinux.html","Sistemas y nube"],["Curso de Linux","De la terminal a la administración","https://unfantasmaenelsistema.github.io/Curso-Linux/","Sistemas y nube"],["GhostFlix","App vulnerable para practicar con Burp","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/BurpSuite/BurpLabs/GhostFlix/GhostFlix.html","Labs vulnerables (Burp)"],["GhostCart","Tienda online vulnerable","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/BurpSuite/BurpLabs/GhostCart/GhostCart.html","Labs vulnerables (Burp)"],["GhostGram","Red social vulnerable","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/BurpSuite/BurpLabs/GhostGram/GhostGram.html","Labs vulnerables (Burp)"],["GhostRace","Condiciones de carrera","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/BurpSuite/BurpLabs/GhostRace/GhostRace.html","Labs vulnerables (Burp)"],["GhostAuth","Fallos de autenticación","https://ghostacademy.unfantasmaenelsistema.com/11_Recursos/Cursos/BurpSuite/BurpLabs/GhostAuth/GhostAuth.html","Labs vulnerables (Burp)"],["Simuladores de seguridad","OSI, SQLi, XSS, TLS, permisos…","https://ghostacademy.unfantasmaenelsistema.com/11_recursos.html","Más recursos"],["Tests de certificación","CEH, Security+, CISSP, AZ-104, CCNA…","https://ghostacademy.unfantasmaenelsistema.com/11_recursos.html","Más recursos"]]},{"id":"apps","n":"APPS","t":"Apps y laboratorios","s":"En el navegador","lead":"Simuladores y herramientas abiertas, con licencia libre y en vivo en GitHub Pages.","items":[["Constructor de cables RJ-45","Taller de crimpado RJ-45","https://unfantasmaenelsistema.github.io/Constructor-Validador-Cables-RJ-45/","Redes y CPD"],["CPD-Designer","Simulador educativo de diseño de CPD","https://unfantasmaenelsistema.github.io/CPD-Designer/","Redes y CPD"],["CyberFirewall-Lab","Simulador de firewalls","https://unfantasmaenelsistema.github.io/CyberFirewall-Lab/","Redes y CPD"],["GhostWiFiLab","Analizador de capturas sintéticas Wi-Fi 802.11 y Bluetooth LE","https://unfantasmaenelsistema.github.io/GhostWiFiLab/","Redes y CPD"],["NetCAD","Simulador de cableado estructurado en el navegador con auditoría TIA-568…","https://unfantasmaenelsistema.github.io/NetCAD/","Redes y CPD"],["NetGhost Lab","Troubleshooter de red local","https://unfantasmaenelsistema.github.io/NetGhostLab-Troubleshooter-Red-Local/","Redes y CPD"],["NetSim-Router-Lab","Simulador didáctico de router doméstico con DHCP, QoS, firewall, NAT, terminal…","https://unfantasmaenelsistema.github.io/NetSim-Router-Lab/","Redes y CPD"],["NirvanaLan","Auditoría de red local con interfaz web","https://unfantasmaenelsistema.github.io/NirvanaLan/","Redes y CPD"],["NOC-Monitor-Lab","Consola educativa de monitorización de redes estilo Zabbix (SNMP, MIB, triggers…","https://unfantasmaenelsistema.github.io/NOC-Monitor-Lab/","Redes y CPD"],["PacketStones","Simulador de redes educativo en el navegador","https://unfantasmaenelsistema.github.io/PacketStones/","Redes y CPD"],["Rack y patch panel","Constructor Visual de Rack 19\" y Patch Panel","https://unfantasmaenelsistema.github.io/Constructor-Visual-Rack-Patch-Panel/","Redes y CPD"],["Simulador de redes","Simulador educativo de redes","https://unfantasmaenelsistema.github.io/Simulador-Redes-Educativo/","Redes y CPD"],["SubnetLab-IPv4","Subnetting IPv4: calculadora paso a paso, retador contrarreloj con 5 tipos de…","https://unfantasmaenelsistema.github.io/SubnetLab-IPv4/","Redes y CPD"],["WiFiPlanner","Planificación Wi-Fi, espectro, seguridad 802.11 y retos CTF en el navegador","https://unfantasmaenelsistema.github.io/WiFiPlanner/","Redes y CPD"],["ADLab","Active Directory & GPO Simulator","https://unfantasmaenelsistema.github.io/ADLab/","Sistemas y soporte IT"],["Administrador de dispositivos","Simulador educativo del Administrador de dispositivos de Windows 11…","https://unfantasmaenelsistema.github.io/Administrador_dispositivos/","Sistemas y soporte IT"],["Auditoría de licencias","Simulador de auditoría de licencias de software (OEM, Retail, Volumen…","https://unfantasmaenelsistema.github.io/Simulador-Auditoria-Licencias-y-Compatibilidad/","Sistemas y soporte IT"],["BootRescueLab","Laboratorio de rescate de arranque","https://unfantasmaenelsistema.github.io/BootRescueLab/","Sistemas y soporte IT"],["CLI-Sandbox","Entrenador de línea de comandos en el navegador","https://unfantasmaenelsistema.github.io/CLI-Sandbox/","Sistemas y soporte IT"],["Curso de Linux","Curso de Linux gratis en español","https://unfantasmaenelsistema.github.io/Curso-Linux/","Sistemas y soporte IT"],["CyberAcademy SMR","Aventura point & click de soporte microinformático (IFCT0209 / FP SMR)","https://unfantasmaenelsistema.github.io/CyberAcademySMR/","Sistemas y soporte IT"],["Despliegue silencioso","Laboratorio de instalación desatendida","https://unfantasmaenelsistema.github.io/Laboratorio-Despliegue-Silencioso/","Sistemas y soporte IT"],["DRP-Tabletop","Simulador tabletop de Plan de Recuperación ante Desastres (DRP) estilo SOC","https://unfantasmaenelsistema.github.io/DRP-Tabletop/","Sistemas y soporte IT"],["Entrenador FHS Linux","Aprende la jerarquía de ficheros de Linux (FHS 3.0) resolviendo 16 incidencias…","https://unfantasmaenelsistema.github.io/Entrenador-FHS-Linux/","Sistemas y soporte IT"],["Grep-it","Constructor interactivo de comandos grep","https://unfantasmaenelsistema.github.io/Grep-it/","Sistemas y soporte IT"],["HardwareLab","Taller de hardware en el navegador","https://unfantasmaenelsistema.github.io/HardwareLab/","Sistemas y soporte IT"],["Helpdesk Nivel 1","Simulador de soporte técnico Nivel 1 ante usuarios frustrados","https://unfantasmaenelsistema.github.io/Entrenamiento-Helpdesk-Nivel1/","Sistemas y soporte IT"],["Instalación de SO","Simulador de Instalación de Sistemas Operativos","https://unfantasmaenelsistema.github.io/OS-Intall-Lab/","Sistemas y soporte IT"],["InventarioCMDB","Laboratorio SOC en el navegador","https://unfantasmaenelsistema.github.io/InventarioCMDB/","Sistemas y soporte IT"],["LVMLab","Simulador interactivo de LVM2 en Linux (PV, VG, LV, extents, snapshots CoW…","https://unfantasmaenelsistema.github.io/LVMLab/","Sistemas y soporte IT"],["MailSetupLab","Simulador educativo de cliente de correo","https://unfantasmaenelsistema.github.io/MailSetupLab/","Sistemas y soporte IT"],["OfiWordStudio","Casos prácticos de Microsoft Word con rúbrica de 100 puntos, maqueta A4, modo…","https://unfantasmaenelsistema.github.io/OfiWordStudio/","Sistemas y soporte IT"],["Partes técnicos IT","Generador didáctico de partes técnicos de taller IT","https://unfantasmaenelsistema.github.io/Generador-Partes-Tecnicos-IT/","Sistemas y soporte IT"],["Particionado y sistemas de archivos","Simulador educativo de particionado y sistemas de archivos","https://unfantasmaenelsistema.github.io/Simulador-Particionado-y-Sistemas-de-Archivos/","Sistemas y soporte IT"],["PatchDay","Simulador educativo de gestión de parches empresariales","https://unfantasmaenelsistema.github.io/PatchDay/","Sistemas y soporte IT"],["PermisosLab","Simulador Nativo de Permisos Windows & Linux","https://unfantasmaenelsistema.github.io/PermisosLab/","Sistemas y soporte IT"],["Políticas de copias de seguridad","Simulador de políticas de copias de seguridad","https://unfantasmaenelsistema.github.io/Simulador-de-Politicas-Copias-de-Seguridad/","Sistemas y soporte IT"],["Presupuestos de hardware","Simulador educativo de presupuestos y compatibilidad de hardware para SMR/ASIR","https://unfantasmaenelsistema.github.io/SimuladorPresupuestosHardware/","Sistemas y soporte IT"],["PrinterLab","Simulador de averías de impresoras láser, de inyección y matriciales con…","https://unfantasmaenelsistema.github.io/PrinterLab/","Sistemas y soporte IT"],["RAIDLab","Simulador de RAID 0, 1, 5, 6 y 10","https://unfantasmaenelsistema.github.io/RAIDLab/","Sistemas y soporte IT"],["RegeditLab","Simulador didáctico del Editor del Registro de Windows (regedit) con 7 casos…","https://unfantasmaenelsistema.github.io/RegeditLab/","Sistemas y soporte IT"],["ServiceDeskLab","Simulador ITIL 4 de mesa de servicio en el navegador (incidencias con SLA…","https://unfantasmaenelsistema.github.io/ServiceDeskLab/","Sistemas y soporte IT"],["Simulador de BIOS","Simulador Interactivo de BIOS Educativo","https://unfantasmaenelsistema.github.io/simulador-interactivo-bios/","Sistemas y soporte IT"],["SysAudit Lab","Laboratorio de auditoría de equipos","https://unfantasmaenelsistema.github.io/SysAuditLab-Analizador-Auditoria-SMART-Rendimiento/","Sistemas y soporte IT"],["VirtLab","Simulador educativo del Administrador de VirtualBox 7.1 en el navegador","https://unfantasmaenelsistema.github.io/VirtLab/","Sistemas y soporte IT"],["ACDC Console","AC⚡DC Advanced Control & Deployment Console · código en GitHub","https://github.com/unfantasmaenelsistema/acdc-console","Hacking y CTF"],["CiberEscape","Escaperoom CTF","https://unfantasmaenelsistema.github.io/CiberEscape/","Hacking y CTF"],["CODIGO-CAOS","CTF de seguridad web con 10 retos encadenados en el navegador","https://unfantasmaenelsistema.github.io/CODIGO-CAOS/","Hacking y CTF"],["DTMF_Codec","Codificador y decodificador DTMF en el navegador","https://unfantasmaenelsistema.github.io/DTMF_Codec/","Hacking y CTF"],["EmojiByte","Codifica texto, hex y archivos en emojis (1 byte = 1 emoji) con CRC-8, cifrado…","https://unfantasmaenelsistema.github.io/EmojiByte/","Hacking y CTF"],["FsocietyCTF","Juego CTF en el navegador","https://unfantasmaenelsistema.github.io/FsocietyCTF/","Hacking y CTF"],["GhostBountyStudio","Cuaderno de campaña táctico para cazadores de recompensas","https://unfantasmaenelsistema.github.io/GhostBountyStudio/","Hacking y CTF"],["GhostLinuxLab","Linux real (Kali, Debian, Alpine) en el navegador para practicar comandos sin… · código en GitHub","https://github.com/unfantasmaenelsistema/GhostLinuxLab","Hacking y CTF"],["GhostPentestExam","EJPTv2 Exam & Pivoting Simulator","https://unfantasmaenelsistema.github.io/GhostPentestExam/","Hacking y CTF"],["GhostPivotLab","Simulador de pivoting y redirección de puertos (autoroute, portfwd, portproxy…","https://unfantasmaenelsistema.github.io/GhostPivotLab/","Hacking y CTF"],["GhostProxmark3Studio","Ghost Proxmark3 Studio","https://unfantasmaenelsistema.github.io/GhostProxmark3Studio/","Hacking y CTF"],["HackSandbox","10 retos CTF para principiantes que se resuelven con las herramientas del…","https://unfantasmaenelsistema.github.io/HackSandbox/","Hacking y CTF"],["HIGHWAY-TO-SHELL","Elige tu rol, enfrenta escenarios reales de ciberseguridad y vive un…","https://unfantasmaenelsistema.github.io/HIGHWAY-TO-SHELL/","Hacking y CTF"],["HoneyTokenLab","Laboratorio de honeytokens en el navegador","https://unfantasmaenelsistema.github.io/HoneyTokenLab/","Hacking y CTF"],["KaliGUI","Interfaz gráfica para herramientas de Kali Linux · código en GitHub","https://github.com/unfantasmaenelsistema/KaliGUI","Hacking y CTF"],["NetPhantom","Generador Dinámico de Escenarios CTF · código en GitHub","https://github.com/unfantasmaenelsistema/NetPhantom","Hacking y CTF"],["Phishing homográfico","Test interactivo y analizador de dominios homográficos (IDN)","https://unfantasmaenelsistema.github.io/Phishing-Homografico/","Hacking y CTF"],["Profile2Pass","Generador de diccionarios de contraseñas a partir de un perfil (OSINT), tipo…","https://unfantasmaenelsistema.github.io/Profile2Pass/","Hacking y CTF"],["PwnBuilder","Generador de comandos para 42 herramientas de pentesting y CTF (nmap, hydra…","https://unfantasmaenelsistema.github.io/PwnBuilder/","Hacking y CTF"],["ReverseShellGenerator","Generador de reverse shells para laboratorios y auditorías autorizadas, con…","https://unfantasmaenelsistema.github.io/ReverseShellGenerator/","Hacking y CTF"],["RockYouFinder","Posición de una contraseña en rockyou.txt al instante (diccionario integrado) y…","https://unfantasmaenelsistema.github.io/RockYouFinder/","Hacking y CTF"],["RootTheFlag","Chuletas para retos CTF (criptografía, esteganografía y cifrados de símbolos) y…","https://unfantasmaenelsistema.github.io/RootTheFlag/","Hacking y CTF"],["SpectroHide","Esteganografía de audio para CTF","https://unfantasmaenelsistema.github.io/SpectroHide/","Hacking y CTF"],["sqli-Lab","Laboratorio de SQL Injection con motor SQL real en el navegador","https://unfantasmaenelsistema.github.io/sqli-Lab/","Hacking y CTF"],["BlueTeamAI","Analizador de logs, respuesta a incidentes y generador de políticas de…","https://unfantasmaenelsistema.github.io/BlueTeamAI/","Defensa y forense"],["CYD CyberSec Studio","Suite educativa y curso teórico-práctico de ciberseguridad, pentesting…","https://unfantasmaenelsistema.github.io/cyd-cybersec-studio/","Defensa y forense"],["GhostForensicsLab","GhostForensics Lab unfantasmaenelsistema.com Simulador interactivo de…","https://unfantasmaenelsistema.github.io/GhostForensicsLab/","Defensa y forense"],["Hardening-Checklist","Checklist de bastionado de Windows y Linux","https://unfantasmaenelsistema.github.io/Hardening-Checklist/","Defensa y forense"],["Incidentes de malware","Simulador de respuesta a incidentes en Windows","https://unfantasmaenelsistema.github.io/Simulador-Incidentes-Malware/","Defensa y forense"],["InspectorKit","Caja de inspección forense y para CTF en el navegador","https://unfantasmaenelsistema.github.io/InspectorKit/","Defensa y forense"],["LogHunter","Explorador de Logs","https://unfantasmaenelsistema.github.io/LogHunter/","Defensa y forense"],["PrivacyProbe","Huella digital de tu navegador medida en local y comparada con estudios reales…","https://unfantasmaenelsistema.github.io/PrivacyProbe/","Defensa y forense"],["ThreatWatch","Panel de inteligencia de amenazas con datos reales","https://unfantasmaenelsistema.github.io/ThreatWatch/","Defensa y forense"],["TrustWatch","Comprobaciones de seguridad","https://unfantasmaenelsistema.github.io/TrustWatch/","Defensa y forense"],["VerificaDoc","VerificaDoc es una aplicación diseñada para proteger tus documentos de…","https://unfantasmaenelsistema.github.io/VerificaDoc/","Defensa y forense"],["DorkIntel","162 Google dorks en 17 categorías para OSINT y auditorías autorizadas","https://unfantasmaenelsistema.github.io/DorkIntel/","OSINT"],["FakerStudio","Datos ficticios para pruebas y formación","https://unfantasmaenelsistema.github.io/FakerStudio/","OSINT"],["Fantasma-OSINT","Investigación OSINT en el navegador (alias, correo, dominio, IP, teléfono…","https://unfantasmaenelsistema.github.io/Fantasma-OSINT/","OSINT"],["GeoSpecter OSINT","Versión web (GitHub Pages) de GeoSpecter OSINT","https://unfantasmaenelsistema.github.io/ghost-image-locator-web/","OSINT"],["Ghost Image Locator (código)","Herramienta web y forense para extraer metadatos invisibles, geolocalización y… · código en GitHub","https://github.com/unfantasmaenelsistema/ghost-image-locator","OSINT"],["WaySearch","Buscador de archivos de Internet Archive por formato real (ISO, MP4, FLAC…","https://unfantasmaenelsistema.github.io/WaySearch/","OSINT"],["ASCII-ART-STUDIO","Convierte texto en arte ASCII con 11 fuentes FIGlet o cualquier tipografía (ñ…","https://unfantasmaenelsistema.github.io/ASCII-ART-STUDIO/","Herramientas y creatividad"],["ClearCut","Quita el fondo de una o varias imágenes con IA en tu navegador, sin subirlas a…","https://unfantasmaenelsistema.github.io/ClearCut/","Herramientas y creatividad"],["GhostArt","Banco de ilustraciones anime de ciberseguridad (CC BY 4.0) con galería que se…","https://unfantasmaenelsistema.github.io/GhostArt/","Herramientas y creatividad"],["GhostBurn","Creador de USB de arranque desde el navegador","https://unfantasmaenelsistema.github.io/GhostBurn/","Herramientas y creatividad"],["GhostFlipStudio","Estudio web para convertir PDF, PPTX y HTML en flipbooks 3D con hotspots, marca…","https://unfantasmaenelsistema.github.io/GhostFlipStudio/","Herramientas y creatividad"],["KeyForgeWeb","De la foto de una llave a un modelo 3D imprimible (STL), con OpenCV.js y…","https://unfantasmaenelsistema.github.io/KeyForgeWeb/","Herramientas y creatividad"],["LanChat","Chat de texto para tu red local desde la terminal · código en GitHub","https://github.com/unfantasmaenelsistema/LanChat","Herramientas y creatividad"],["Mark2HTMLStudio","Mark2HTML & PDF Studio","https://unfantasmaenelsistema.github.io/Mark2HTMLStudio/","Herramientas y creatividad"],["QrFactory","Generador de códigos QR de 15 tipos (URL, WiFi, vCard, evento, WhatsApp…) con…","https://unfantasmaenelsistema.github.io/QrFactory/","Herramientas y creatividad"],["ShellLens","Explica un comando de Linux pieza a pieza antes de ejecutarlo, con avisos de…","https://unfantasmaenelsistema.github.io/ShellLens/","Herramientas y creatividad"]]},{"id":"juegos","n":"JUEGOS","t":"Juegos","s":"Arcades y más","lead":"Remakes clásicos con mascota, escape rooms y retos CTF jugables.","items":[["Ghost Invaders","Remake de Space Invaders","https://ghostacademy.unfantasmaenelsistema.com/games/ghost-invaders.html","Arcades Ghost"],["GhostMan","Remake de Pac-Man","https://ghostacademy.unfantasmaenelsistema.com/games/ghostman.html","Arcades Ghost"],["Ghostroids","Remake de Asteroids","https://ghostacademy.unfantasmaenelsistema.com/games/ghostroids.html","Arcades Ghost"],["GhostGalaga","Remake de Galaga","https://ghostacademy.unfantasmaenelsistema.com/games/ghostgalaga.html","Arcades Ghost"],["GhostQbert","Remake de Q*bert","https://ghostacademy.unfantasmaenelsistema.com/games/ghostqbert.html","Arcades Ghost"],["GhostBomber","Remake de Bomberman","https://ghostacademy.unfantasmaenelsistema.com/games/ghostbomber.html","Arcades Ghost"],["GhostBreaker","Rompeladrillos","https://ghostacademy.unfantasmaenelsistema.com/games/ghostbreaker.html","Arcades Ghost"],["GhostWorm","Remake de Snake","https://ghostacademy.unfantasmaenelsistema.com/games/ghostworm.html","Arcades Ghost"],["Ghost2048","Remake de 2048","https://ghostacademy.unfantasmaenelsistema.com/games/ghost2048.html","Arcades Ghost"],["GhostSweeper","Buscaminas","https://ghostacademy.unfantasmaenelsistema.com/games/ghostsweeper.html","Arcades Ghost"],["GhostCrossing","Cruza sin que te atropellen","https://ghostacademy.unfantasmaenelsistema.com/games/ghostcrossing.html","Arcades Ghost"],["GhostDefense","Arcade de defensa","https://ghostacademy.unfantasmaenelsistema.com/games/ghostdefense.html","Arcades Ghost"],["GhostKill","Arcade de acción","https://ghostacademy.unfantasmaenelsistema.com/games/ghostkill.html","Arcades Ghost"],["GhostType","Mecanografía arcade","https://ghostacademy.unfantasmaenelsistema.com/games/ghosttype.html","Arcades Ghost"],["GhostSOC","Arcade de analista SOC","https://ghostacademy.unfantasmaenelsistema.com/games/ghostsoc.html","Arcades Ghost"],["GhostBreach","Escape room SOC","https://ghostacademy.unfantasmaenelsistema.com/games/ghostbreach.html","Arcades Ghost"],["CiberEscape","Escape room CTF","https://unfantasmaenelsistema.github.io/CiberEscape/","Otros juegos"],["FsocietyCTF","Seis fases de intrusión encadenadas","https://unfantasmaenelsistema.github.io/FsocietyCTF/","Otros juegos"],["CyberAcademy SMR","Aventura point & click de soporte IT","https://unfantasmaenelsistema.github.io/CyberAcademySMR/","Otros juegos"]]},{"id":"tienda","n":"STORE","t":"GhoStore","s":"Herramientas de pago","lead":"La única parte de pago: utilidades para Windows, seguridad y multimedia.","items":[["Ver toda la tienda","Catálogo completo de GhoStore","https://ghostore.unfantasmaenelsistema.com/","Empieza aquí"],["GhostAPK","Analiza la seguridad de cualquier APK y genera un informe OWASP Mobile Top 10, sin subir…","https://ghostore.unfantasmaenelsistema.com/apps/ghostapk/","Seguridad y auditoría"],["GhostBT","Qué dispositivos Bluetooth te rodean, quién los fabrica y qué exponen por dentro","https://ghostore.unfantasmaenelsistema.com/apps/ghostbt/","Seguridad y auditoría"],["GhostIncident","Describe un incidente y obtén el plan de respuesta completo: contención, forense y…","https://ghostore.unfantasmaenelsistema.com/apps/ghostincident/","Seguridad y auditoría"],["GhostLog","Pega un log y detecta fuerza bruta, SQLi, escaneos, C2 y exfiltración en segundos","https://ghostore.unfantasmaenelsistema.com/apps/ghostlog/","Seguridad y auditoría"],["GhostPolicy","Genera las políticas de seguridad de tu empresa con RGPD, ENS, ISO 27001, NIST, PCI-DSS y…","https://ghostore.unfantasmaenelsistema.com/apps/ghostpolicy/","Seguridad y auditoría"],["GhostRAM","Vuelca y analiza la memoria RAM de cualquier proceso de Windows","https://ghostore.unfantasmaenelsistema.com/apps/ghostram/","Seguridad y auditoría"],["GhostTrace","Revisa tu propia huella digital pública: usuario, email y dominio, solo con fuentes…","https://ghostore.unfantasmaenelsistema.com/apps/ghosttrace/","Seguridad y auditoría"],["GhostWiFi","Descubre qué equipos hay en tu red, qué puertos tienes abiertos y con qué cifrado va tu…","https://ghostore.unfantasmaenelsistema.com/apps/ghostwifi/","Seguridad y auditoría"],["WebGhostAudit","Audita la seguridad de tu web sin atacarla: cabeceras, TLS, cookies y SPF/DMARC, con nota…","https://ghostore.unfantasmaenelsistema.com/apps/webghostaudit/","Seguridad y auditoría"],["WP Ghost Audit","14 comprobaciones de exposición y configuración en WordPress, con puntuación e informe","https://ghostore.unfantasmaenelsistema.com/apps/wp-ghost-audit/","Seguridad y auditoría"],["RecoverPro","Recupera fotos, documentos, vídeo y audio borrados de USB, tarjetas SD y discos","https://ghostore.unfantasmaenelsistema.com/apps/recoverpro/","Windows y sistemas"],["WinBOFH","Más de 70 comandos de administración de Windows convertidos en un clic","https://ghostore.unfantasmaenelsistema.com/apps/winbofh/","Windows y sistemas"],["Windows Health Auditor","Audita discos, sistema, batería, red y seguridad, y te deja un informe HTML completo del…","https://ghostore.unfantasmaenelsistema.com/apps/windows-health-auditor/","Windows y sistemas"],["WinMedic","Diagnóstico y reparación de Windows en un solo menú, con avisos de semáforo","https://ghostore.unfantasmaenelsistema.com/apps/winmedic/","Windows y sistemas"],["AulaShare","Comparte una carpeta con tu clase por la red local: entran desde el navegador, sin…","https://ghostore.unfantasmaenelsistema.com/apps/aulashare/","Documentos, audio y vídeo"],["GhostCap","Graba una zona o toda la pantalla a MP4 y conviértela a GIF, con el puntero real del…","https://ghostore.unfantasmaenelsistema.com/apps/ghostcap/","Documentos, audio y vídeo"],["GhostDupe","Encuentra imágenes duplicadas —copias exactas o visualmente iguales— y libera espacio a…","https://ghostore.unfantasmaenelsistema.com/apps/ghostdupe/","Documentos, audio y vídeo"],["GhostMix","Une varias pistas de audio en un solo MP3 o WAV, con fundidos y volumen igualado","https://ghostore.unfantasmaenelsistema.com/apps/ghostmix/","Documentos, audio y vídeo"],["GhostPDF","23 herramientas para unir, dividir, comprimir y cifrar PDFs sin que el documento salga de…","https://ghostore.unfantasmaenelsistema.com/apps/ghostpdf/","Documentos, audio y vídeo"],["GhostStudioWeb","Recorta vídeo, extrae audio a MP3/WAV, convierte a MP4/WEBM y crea GIFs","https://ghostore.unfantasmaenelsistema.com/apps/ghoststudioweb/","Documentos, audio y vídeo"],["GhostVoice","Convierte artículos web, PDF y Word en audio con 9 voces naturales, sin conexión","https://ghostore.unfantasmaenelsistema.com/apps/ghostvoice/","Documentos, audio y vídeo"],["SlideGhost","Convierte una carpeta de fotos en un vídeo MP4, vertical o horizontal, sin marca de agua","https://ghostore.unfantasmaenelsistema.com/apps/slideghost/","Documentos, audio y vídeo"]]},{"id":"articulos","n":"ARTÍCULOS","t":"Artículos y guías","s":"Blog y enlaces","lead":"El blog por temas, las páginas de la casa y la preparación de certificaciones.","items":[["Blog","Todos los artículos","https://www.unfantasmaenelsistema.com/blog/","Empieza aquí"],["Ghost Hacking Courses","Cursos de hacking ético gratis","https://www.unfantasmaenelsistema.com/cursos-hacking-etico-gratis/","Empieza aquí"],["GhostApps","Las apps de la casa","https://www.unfantasmaenelsistema.com/ghostapps/","Empieza aquí"],["GhostGames","Los arcades en una galería","https://www.unfantasmaenelsistema.com/ghostgames/","Empieza aquí"],["Repositorio de enlaces","Enlaces revisados por temas","https://www.unfantasmaenelsistema.com/repositorio-de-enlaces/","Empieza aquí"],["Distroteca","Enlaces oficiales a distribuciones","https://www.unfantasmaenelsistema.com/distroteca/","Empieza aquí"],["Cómo se hace","","https://www.unfantasmaenelsistema.com/category/como-se-hace/","Temas del blog"],["Blue Team","","https://www.unfantasmaenelsistema.com/category/blue-team/","Temas del blog"],["Herramientas","","https://www.unfantasmaenelsistema.com/category/herramientas/","Temas del blog"],["Principios de Ciberseguridad","","https://www.unfantasmaenelsistema.com/category/principios-de-ciberseguridad/","Temas del blog"],["Red Team","","https://www.unfantasmaenelsistema.com/category/red-team/","Temas del blog"],["Redes","","https://www.unfantasmaenelsistema.com/category/redes/","Temas del blog"],["Privacidad digital","","https://www.unfantasmaenelsistema.com/category/privacidad-digital/","Temas del blog"],["Administración de Sistemas","","https://www.unfantasmaenelsistema.com/category/administracion-de-sistemas/","Temas del blog"],["Seguridad de aplicaciones","","https://www.unfantasmaenelsistema.com/category/seguridad-de-aplicaciones/","Temas del blog"],["Seguridad Web","","https://www.unfantasmaenelsistema.com/category/seguridad-web/","Temas del blog"],["OSINT","","https://www.unfantasmaenelsistema.com/category/osint/","Temas del blog"],["Linux","","https://www.unfantasmaenelsistema.com/category/linux/","Temas del blog"],["Ciberseguridad para todos","","https://www.unfantasmaenelsistema.com/category/ciberseguridad-para-todos/","Temas del blog"],["Forense","","https://www.unfantasmaenelsistema.com/category/forense/","Temas del blog"],["Criptografía","","https://www.unfantasmaenelsistema.com/category/criptografia/","Temas del blog"],["Gobernanza y normativa","","https://www.unfantasmaenelsistema.com/category/gobernanza-y-normativa/","Temas del blog"],["Seguridad en la nube","","https://www.unfantasmaenelsistema.com/category/seguridad-en-la-nube/","Temas del blog"],["Web Hacking","","https://www.unfantasmaenelsistema.com/category/web-hacking/","Temas del blog"],["Seguridad Digital","","https://www.unfantasmaenelsistema.com/category/seguridad-digital/","Temas del blog"],["Malware","","https://www.unfantasmaenelsistema.com/category/malware/","Temas del blog"],["CTF","","https://www.unfantasmaenelsistema.com/category/ctf/","Temas del blog"],["Test Certificaciones","Todos los tests de certificación","https://www.unfantasmaenelsistema.com/test-certificaciones/","Preparación de certificaciones"],["AI-901","Test de práctica","https://www.unfantasmaenelsistema.com/ai-901/","Preparación de certificaciones"],["AWS SOA-C02","Test de práctica","https://www.unfantasmaenelsistema.com/aws-soa-c02/","Preparación de certificaciones"],["AZ-104","Test de práctica","https://www.unfantasmaenelsistema.com/az-104/","Preparación de certificaciones"],["AZ-305","Test de práctica","https://www.unfantasmaenelsistema.com/az-305/","Preparación de certificaciones"],["AZ-500","Test de práctica","https://www.unfantasmaenelsistema.com/az-500/","Preparación de certificaciones"],["AZ-900","Test de práctica","https://www.unfantasmaenelsistema.com/az-900/","Preparación de certificaciones"],["CCA-F","Test de práctica","https://www.unfantasmaenelsistema.com/cca-f/","Preparación de certificaciones"],["CCNA-200-301","Test de práctica","https://www.unfantasmaenelsistema.com/ccna-200-301/","Preparación de certificaciones"],["CEH","Test de práctica","https://www.unfantasmaenelsistema.com/ceh/","Preparación de certificaciones"],["CISA","Test de práctica","https://www.unfantasmaenelsistema.com/cisa/","Preparación de certificaciones"],["CompTIA Security+","Test de práctica","https://www.unfantasmaenelsistema.com/comptia-security/","Preparación de certificaciones"],["ISACA CISM","Test de práctica","https://www.unfantasmaenelsistema.com/isaca-cism/","Preparación de certificaciones"],["ISC2 CISSP","Test de práctica","https://www.unfantasmaenelsistema.com/isc2-cissp/","Preparación de certificaciones"],["ISO-27001","Test de práctica","https://www.unfantasmaenelsistema.com/iso-27001/","Preparación de certificaciones"],["ITIL-4-FND","Test de práctica","https://www.unfantasmaenelsistema.com/itil-4-fnd/","Preparación de certificaciones"],["LPIC-1","Test de práctica","https://www.unfantasmaenelsistema.com/lpic-1/","Preparación de certificaciones"],["LPIC-2","Test de práctica","https://www.unfantasmaenelsistema.com/lpic-2/","Preparación de certificaciones"],["LPIC-3","Test de práctica","https://www.unfantasmaenelsistema.com/lpic-3/","Preparación de certificaciones"],["MD-102","Test de práctica","https://www.unfantasmaenelsistema.com/md-102/","Preparación de certificaciones"],["MS-102","Test de práctica","https://www.unfantasmaenelsistema.com/ms-102/","Preparación de certificaciones"],["MS-500","Test de práctica","https://www.unfantasmaenelsistema.com/ms-500/","Preparación de certificaciones"],["NCA-GENL","Test de práctica","https://www.unfantasmaenelsistema.com/nca-genl/","Preparación de certificaciones"],["NCP-AAI","Test de práctica","https://www.unfantasmaenelsistema.com/ncp-aai/","Preparación de certificaciones"],["SAA-C03","Test de práctica","https://www.unfantasmaenelsistema.com/saa-c03/","Preparación de certificaciones"],["SAP-C02","Test de práctica","https://www.unfantasmaenelsistema.com/sap-c02/","Preparación de certificaciones"],["SC-100","Test de práctica","https://www.unfantasmaenelsistema.com/sc-100/","Preparación de certificaciones"],["SC-200","Test de práctica","https://www.unfantasmaenelsistema.com/sc-200/","Preparación de certificaciones"],["SC-300","Test de práctica","https://www.unfantasmaenelsistema.com/sc-300/","Preparación de certificaciones"]]},{"id":"youtube","n":"YOUTUBE","t":"Canal de YouTube","s":"En vídeo","lead":"Cursos, podcast e historias en vídeo.","items":[["Canal @Cursos_de_Formacion","Todo el canal","https://www.youtube.com/@Cursos_de_Formacion","Empieza aquí"],["Ciberseguridad sin palabras raras","Lista de reproducción","https://www.youtube.com/playlist?list=PL7bWjvwgAPGTxf_1Is90KFBaeYwCnewk_","Listas de reproducción"],["Arsenal Red Team","Lista de reproducción","https://www.youtube.com/playlist?list=PL7bWjvwgAPGQ6CSSvcnRvVfYnPNV6NKCt","Listas de reproducción"],["Alice y Bob: canal seguro","Pódcast en episodios","https://www.youtube.com/playlist?list=PL7bWjvwgAPGQhbgVwr9sBgBWI93sqBa86","Listas de reproducción"],["404 historias no encontradas","Historias de la red","https://www.youtube.com/playlist?list=PL7bWjvwgAPGQmCcyehh7x3Xf2AEm7-7ca","Listas de reproducción"]]},{"id":"github","n":"GITHUB","t":"Org en GitHub","s":"Código abierto","lead":"Todo el código, abierto. Cada app tiene su repositorio.","items":[["Organización en GitHub","Todos los repositorios","https://github.com/unfantasmaenelsistema","Empieza aquí"],["Perfil de la organización","Catálogo con enlaces a cada app","https://github.com/unfantasmaenelsistema","Empieza aquí"],["NetPhantom","Generador de escenarios CTF","https://github.com/unfantasmaenelsistema/NetPhantom","Proyectos con código"],["KaliGUI","Interfaz gráfica para herramientas de Kali","https://github.com/unfantasmaenelsistema/KaliGUI","Proyectos con código"],["ACDC Console","Consola de control y despliegue","https://github.com/unfantasmaenelsistema/acdc-console","Proyectos con código"],["GhostLinuxLab","Linux real en el navegador","https://github.com/unfantasmaenelsistema/GhostLinuxLab","Proyectos con código"],["LanChat","Chat para tu red local desde la terminal","https://github.com/unfantasmaenelsistema/LanChat","Proyectos con código"],["GhostArt","Banco de ilustraciones CC BY 4.0","https://unfantasmaenelsistema.github.io/GhostArt/","Para reutilizar"]]},{"id":"x","n":"???","t":"Próximamente","s":"Rack libre","lead":"Siempre hay un servidor más por encender. Cuéntanos qué quieres ver.","items":[["Abrir la consola","Para curiosos: escribe help (también con la tecla ` o F2)","#terminal","Secreto"],["Contacto","Escríbenos desde la web","https://www.unfantasmaenelsistema.com/contacto/","Habla con nosotros"],["¿Qué echas en falta?","Propón una idea, un curso o una app","https://www.unfantasmaenelsistema.com/contacto/","Habla con nosotros"],["Apoya la academia","Donativo voluntario (la academia es gratuita)","https://donate.stripe.com/00w28r4spg2YgLf0Il67S00","Ayuda al proyecto"]]}];
+/*DATA-END*/
+
+const $=id=>document.getElementById(id);
+/* ---- GEOMETRÍA ISOMÉTRICA ---- */
+const C=Math.cos(Math.PI/6),S=0.5,NS="http://www.w3.org/2000/svg";
+const P=(x,y,z=0)=>[(x-y)*C,(x+y)*S-z];
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const poly=(pts,a,p)=>el("polygon",{points:pts.map(q=>q.join(",")).join(" "),...a},p);
+
+const CL={academy:"#3dffb0",cursos:"#4da3ff",apps:"#b673ff",juegos:"#ff5ea8",tienda:"#ffb347",articulos:"#ffe14d",youtube:"#ff4d4d",github:"#e6f0f2",x:"#7e968f"};
+const COLS=3, GAP=250, W=92, H=150;
+const labelsG=el("g",{"pointer-events":"none"},document.getElementById("room"));
+const floor=document.getElementById("floor"), racksG=document.getElementById("racks");
+// suelo: losas
+const half=(COLS*GAP)/2+90;
+for(let i=-half;i<half;i+=GAP/2)for(let j=-half;j<half;j+=GAP/2){
+  const alt=Math.round((i+j)/(GAP/2))%2===0;
+  poly([P(i,j),P(i+GAP/2,j),P(i+GAP/2,j+GAP/2),P(i,j+GAP/2)],{fill:alt?"#0d171b":"#112026",stroke:"#1f3238","stroke-width":1},floor)}
+// baldosas perforadas del pasillo frío (entre filas de racks)
+for(let gx=0;gx<COLS;gx++)for(let gy=0;gy<COLS-1;gy++){
+  const cx=(gx-1)*GAP, cy=(gy-1)*GAP+GAP/2, s=44;
+  poly([P(cx-s,cy-s),P(cx+s,cy-s),P(cx+s,cy+s),P(cx-s,cy+s)],{fill:"url(#perf)",stroke:"#2a5a5a","stroke-width":1,opacity:.9},floor);
+}
+// charcos de luz de los focos del techo
+for(let gx=0;gx<COLS;gx++)for(let gy=0;gy<COLS;gy++){
+  const [lx,ly]=P((gx-1)*GAP,(gy-1)*GAP);
+  el("ellipse",{cx:lx,cy:ly+10,rx:150,ry:80,fill:"url(#lamp)"},floor)}
+
+const order=RACKS.map((r,i)=>({r,i,gx:i%COLS,gy:Math.floor(i/COLS)})).sort((a,b)=>(a.gx+a.gy)-(b.gx+b.gy));
+const nodes={};
+order.forEach(({r,i,gx,gy})=>{
+  const x0=(gx-1)*GAP-W/2, y0=(gy-1)*GAP-W/2, x1=x0+W, y1=y0+W;
+  const col=CL[r.id];
+  const g=el("g",{class:"rack",tabindex:0,role:"button","aria-label":r.t+": "+r.s,"data-id":r.id,style:`--acc:${col}`},racksG);
+  // cara derecha (x=x1)
+  const A=P(x1,y0,H),B=P(x1,y1,H);
+  // sombra proyectada y brillo de estado en el suelo
+  poly([P(x0-6,y0-6),P(x1+34,y0-6),P(x1+34,y1+34),P(x0-6,y1+34)],{fill:"#000",opacity:.55,filter:"url(#blur6)"},g);
+  const gl=P((x0+x1)/2+10,y1+34);
+  el("ellipse",{cx:gl[0],cy:gl[1],rx:96,ry:46,fill:col,opacity:.3,filter:"url(#blur6)",class:"pool"},g);
+  // cara derecha (x=x1): panel lateral ventilado
+  poly([P(x1,y0,0),P(x1,y1,0),B,A],{fill:"url(#gA)",stroke:"#33494f"},g);
+  const oA=P(x1,y0,H);
+  const fa=el("g",{transform:`matrix(${-C} ${S} 0 1 ${oA[0]} ${oA[1]})`},g);
+  el("rect",{x:8,y:10,width:W-16,height:H-22,fill:"url(#mesh)",opacity:.75,rx:2},fa);
+  // cara izquierda (y=y1): puerta frontal de acero
+  poly([P(x0,y1,0),P(x1,y1,0),P(x1,y1,H),P(x0,y1,H)],{fill:"url(#metal)",stroke:"#3d555c"},g);
+  // techo con rejilla de ventilación
+  poly([P(x0,y0,H),P(x1,y0,H),P(x1,y1,H),P(x0,y1,H)],{fill:"url(#roof)",stroke:"#4a6b74"},g);
+  const rc=P((x0+x1)/2,(y0+y1)/2,H);
+  for(let k=-2;k<=2;k++){const a=P((x0+x1)/2+k*10-3,(y0+y1)/2-22,H),b=P((x0+x1)/2+k*10+3,(y0+y1)/2+22,H);
+    el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#0a1317","stroke-width":3,"stroke-linecap":"round"},g)}
+  // neón en aristas (con halo)
+  const edges=[[P(x0,y1,H),P(x1,y1,H),P(x1,y0,H)],[P(x0,y1,0),P(x0,y1,H)],[P(x0,y1,3),P(x1,y1,3),P(x1,y0,3)]];
+  edges.forEach(pts=>{const d="M"+pts.map(q=>q.join(" ")).join("L");
+    el("path",{d,fill:"none",stroke:col,"stroke-width":5,opacity:.5,filter:"url(#blur6)"},g);
+    el("path",{d,fill:"none",stroke:col,"stroke-width":1.6,"stroke-linejoin":"round"},g)});
+  // zócalo
+  poly([P(x0,y1,0),P(x1,y1,0),P(x1,y1,10),P(x0,y1,10)],{fill:"#0a1013"},g);
+  // unidades sobre la cara izquierda (transform plano)
+  const o=P(x0,y1,H);
+  const f=el("g",{transform:`matrix(${C} ${S} 0 1 ${o[0]} ${o[1]})`},g);
+  // raíles laterales
+  el("rect",{x:3,y:8,width:3,height:H-18,fill:"#0a1114"},f);el("rect",{x:W-6,y:8,width:3,height:H-18,fill:"#0a1114"},f);
+  el("rect",{class:"inner",x:6,y:8,width:W-12,height:H-18,rx:2,fill:col},f);
+  const units=7, uh=(H-26)/units;
+  for(let u=0;u<units;u++){
+    const yy=13+u*uh, hh=uh-4, lit=(u===1+(i%4)), kind=(u+i)%3;
+    if(lit)el("rect",{x:6,y:yy-2,width:W-12,height:hh+4,fill:col,opacity:.45,filter:"url(#blur6)"},f);
+    if(lit)el("rect",{x:8,y:yy,width:W-16,height:hh,rx:1.5,fill:"url(#plate)"},f);
+    el("rect",{x:8,y:yy,width:W-16,height:hh,rx:1.5,fill:lit?col:"url(#plate)","fill-opacity":lit?.28:1,stroke:lit?col:"#0b1316","stroke-width":lit?1.4:1},f);
+    el("line",{x1:9,y1:yy+.8,x2:W-9,y2:yy+.8,stroke:"#ffffff",opacity:.12},f);
+    if(kind===0){ // bahías de disco
+      for(let k=0;k<4;k++)el("rect",{x:26+k*11,y:yy+3,width:9,height:hh-6,rx:1,fill:"#0a1215",stroke:"#33484f","stroke-width":.7},f)
+    }else if(kind===1){ // rejilla de ventilador
+      el("rect",{x:26,y:yy+3,width:W-44,height:hh-6,fill:"url(#mesh)",stroke:"#33484f","stroke-width":.7},f)
+    }else{ // patch panel de red
+      for(let k=0;k<8;k++)el("rect",{x:25+k*6.5,y:yy+(hh-6)/2,width:4.5,height:5,fill:"#050a0c",stroke:"#3b565e","stroke-width":.5},f)
+    }
+    for(let k=0;k<2;k++)el("circle",{class:"led",cx:15+k*6,cy:yy+hh/2,r:1.8,fill:k===0?col:"#ffb347",style:`animation-delay:${((i*7+u*3+k*5)%17)/8}s`},f);
+    el("rect",{x:W-14,y:yy+hh/2-1,width:4,height:2,fill:"#5e777e"},f); // tirador
+  }
+  // puerta de cristal: se entreabre al pasar el ratón y se abre al elegir el rack
+  const door=el("g",{class:"door"},f);
+  el("rect",{x:5,y:6,width:W-10,height:H-14,rx:3,fill:"#0a1418","fill-opacity":.34,stroke:"#4a6a72","stroke-width":1.2},door);
+  for(let k=0;k<4;k++)el("line",{x1:18+k*18,y1:10,x2:18+k*18,y2:H-12,stroke:"#9bb3ba",opacity:.12},door);
+  el("rect",{x:W-15,y:H/2-16,width:3,height:30,rx:1.5,fill:"#9bb3ba"},door);
+  // cables que cuelgan por el lado
+  el("path",{d:`M${W-4} ${H-6} q10 -4 12 -30 t-4 -50`,fill:"none",stroke:["#3d7cff","#ffb347","#3dffb0"][i%3],"stroke-width":2.2,opacity:.8},f);
+  // etiqueta (billboard encima)
+  const t=P((x0+x1)/2,(y0+y1)/2,H+16);
+  const lg=el("g",{},labelsG);
+  el("rect",{x:t[0]-78,y:t[1]-23,width:156,height:36,rx:6,fill:"#050a0c",opacity:.88,stroke:col,"stroke-opacity":.8},lg);
+  const tx=el("text",{class:"lbl",x:t[0],y:t[1]-6,style:`fill:${col}`},lg);tx.textContent=r.n;
+  const sb=el("text",{class:"sub",x:t[0],y:t[1]+8},lg);sb.textContent=r.s;
+  g.addEventListener("click",()=>userOpen(r.id));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();userOpen(r.id)}});
+  nodes[r.id]={g,cx:t[0],cy:t[1],bb:[P(x0,y1,0)[0],P(x1,y0,0)[0],P(x0,y0,H)[1]-44,P(x1,y1,0)[1]]};
+});
+
+
+// cables de suelo con paquetes de luz entre racks vecinos
+(()=>{
+  const cab=el("g",{},floor);
+  const c=(gx,gy)=>P((gx-1)*GAP,(gy-1)*GAP);
+  let n=0;
+  for(let gx=0;gx<COLS;gx++)for(let gy=0;gy<COLS;gy++){
+    [[1,0],[0,1]].forEach(([dx,dy])=>{
+      if(gx+dx>=COLS||gy+dy>=COLS)return;
+      const a=c(gx,gy),b=c(gx+dx,gy+dy),d=`M${a[0]} ${a[1]+4}L${b[0]} ${b[1]+4}`;
+      el("path",{d,stroke:"#0a1a1d","stroke-width":7,fill:"none","stroke-linecap":"round"},cab);
+      el("path",{d,stroke:"#1f4a45","stroke-width":3,fill:"none","stroke-linecap":"round"},cab);
+      el("path",{d,stroke:["#3dffb0","#4da3ff","#ffb347"][n%3],"stroke-width":2.6,fill:"none","stroke-linecap":"round",class:"pkt"+(n%2?" r":""),style:`animation-delay:-${(n*.7).toFixed(1)}s`},cab);
+      n++;
+    });
+  }
+  // barrido de luz por el suelo
+  const half2=(COLS*GAP)/2+90;
+  const cp=el("clipPath",{id:"floorClip"},document.querySelector("#room defs"));
+  poly([P(-half2,-half2),P(half2,-half2),P(half2,half2),P(-half2,half2)],{},cp);
+  const sg=el("g",{"clip-path":"url(#floorClip)"},floor);
+  const sw=el("g",{class:"sweep"},sg);
+  poly([P(-half2-70,-half2),P(-half2,-half2),P(-half2,half2),P(-half2-70,half2)],{fill:"#3dffb0",opacity:.09},sw);
+})();
+
+/* ---- PANEL ---- */
+let cur=null;
+function linkEl(a,b,u,small){
+  const an=document.createElement("a");an.href=u;
+  if(u==="#terminal"){an.addEventListener("click",e=>{e.preventDefault();openTerm()})}
+  else{an.target="_blank";an.rel="noopener"}
+  an.innerHTML=small?"<span></span><small></small>":"<b></b><span></span>";
+  an.firstChild.textContent=a;an.lastChild.textContent=b;return an;
+}
+function fill(ul,items){
+  ul.innerHTML=""; let g=null;
+  items.forEach(([a,b,u,grp])=>{
+    if(grp&&grp!==g){g=grp;const h=document.createElement("li");h.className="gh";h.textContent=grp;ul.appendChild(h)}
+    const li=document.createElement("li");li.appendChild(linkEl(a,b,u));ul.appendChild(li);
+  });
+}
+// el fantasma elige, a lo largo del pasillo frontal, el hueco que menos tapa a los demás racks
+function placeGhost(id){
+  const n=nodes[id], ov=(a,b)=>Math.max(0,Math.min(a[1],b[1])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[2],b[2]));
+  let best=null;
+  [0,-30,30,-45,45].forEach(k=>{
+    const fx=n.cx-100+k*C, fy=n.cy+222+k*S, box=[fx-88,fx+88,fy-140,fy];
+    let sc=Math.abs(k)*4;
+    for(const o in nodes) if(o!==id) sc+=ov(box,nodes[o].bb);
+    if(!best||sc<best.sc) best={fx,fy,sc};
+  });
+  $("ghost").style.transform=`translate(${best.fx}px,${best.fy}px)`;
+  $("spark").style.transform=`translate(${best.fx+66}px,${best.fy-112}px)`;
+}
+function openRack(id,items){
+  const r=RACKS.find(x=>x.id===id); cur=id;
+  Object.values(nodes).forEach(n=>n.g.classList.remove("on"));
+  nodes[id].g.classList.add("on");
+  $("panel").style.setProperty("--acc",CL[id]);
+  placeGhost(id);
+  $("spark").querySelector(".ring").setAttribute("stroke",CL[id]);
+  $("pTag").textContent="Rack · "+r.n; $("pTitle").textContent=r.t; $("pLead").textContent=r.lead;
+  fill($("pList"),items||r.items);
+  document.body.classList.add("open");
+  cam(id);
+}
+const rest=()=>mq.matches?"translate(-420px,215px)":"translate(-560px,200px)";
+function closeP(){$("ghost").style.transform=rest();camReset();document.body.classList.remove("open");cur=null;Object.values(nodes).forEach(n=>n.g.classList.remove("on","dim","match"))}
+function userClose(){stopTour();closeP();setHash("")}
+$("close").onclick=userClose;
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;
+  if(!$("term").hidden){closeTerm();return}
+  if(!$("guide").hidden){closeGuide();return}
+  userClose()});
+
+/* ---- BÚSQUEDA ---- */
+$("q").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();
+  if(view==="list"){listFilter(e.target.value.trim());return}
+  let first=null,all=[];
+  RACKS.forEach(r=>{
+    const hit=r.items.filter(it=>(it[0]+" "+it[1]).toLowerCase().includes(q)||r.t.toLowerCase().includes(q));
+    const g=nodes[r.id].g;
+    g.classList.toggle("dim",!!q&&!hit.length);
+    g.classList.toggle("match",!!q&&hit.length>0);
+    if(q&&hit.length){first=first||r.id;all.push(...hit)}
+  });
+  const raw=e.target.value.trim();
+  const blog=["Buscar «"+raw+"» en todo el blog","Los artículos se buscan en el buscador de la web","https://www.unfantasmaenelsistema.com/?s="+encodeURIComponent(raw),"Más resultados"];
+  if(q&&first){openRack(first);$("pTitle").textContent="Resultados ("+all.length+")";$("pTag").textContent="Búsqueda";$("pLead").textContent="«"+raw+"»";
+    fill($("pList"),[...all,blog])}
+  else if(q){ // nada en el mapa: se ofrece el buscador del blog
+    Object.values(nodes).forEach(n=>n.g.classList.remove("on"));
+    $("panel").style.setProperty("--acc","#3dffb0");
+    $("pTag").textContent="Búsqueda";$("pTitle").textContent="Sin resultados en el mapa";
+    $("pLead").textContent="«"+raw+"» no está entre los cursos, apps, juegos o la tienda. Puede estar en el blog:";
+    fill($("pList"),[blog]);document.body.classList.add("open");
+  }
+  else closeP();
+});
+
+/* ---- ESCANEO (tour) ---- */
+let tI=null,tN=0;
+function stopTour(){clearInterval(tI);tI=null;document.body.classList.remove("tour");$("tourBtn").textContent="▶ Escaneo"}
+$("tourBtn").onclick=()=>{
+  if(tI){stopTour();return}
+  document.body.classList.add("tour");$("tourBtn").textContent="■ Parar";
+  const step=()=>{const r=RACKS[tN%RACKS.length];tN++;openRack(r.id);
+    $("beamRect").setAttribute("x",nodes[r.id].cx-40)};
+  step();tI=setInterval(step,3200);
+};
+$("beamRect").style.transition="x .8s";
+
+
+/* ---- MÓVIL: encuadre y chips ---- */
+const mq=matchMedia("(max-width:760px)"), svgRoom=$("room");
+const DEF=()=>mq.matches?[-540,-420,1080,840]:[-620,-440,1240,880];
+let vb=DEF(), raf=0;
+const setVB=v=>{vb=v;svgRoom.setAttribute("viewBox",v.join(" "))};
+function animVB(to,ms=650){
+  cancelAnimationFrame(raf);const from=vb.slice(),t0=performance.now();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){setVB(to);return}
+  const step=t=>{let k=Math.min(1,(t-t0)/ms);k=1-Math.pow(1-k,3);
+    setVB(from.map((a,i)=>a+(to[i]-a)*k));if(k<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+// en móvil la cámara se acerca al rack elegido (el panel ocupa media pantalla)
+function cam(id){
+  if(!mq.matches)return;
+  const n=nodes[id],a=svgRoom.clientWidth/Math.max(1,svgRoom.clientHeight),w=560,h=w/a;
+  animVB([n.cx-50-w/2,n.cy+110-h/2,w,h]);
+}
+function camReset(){if(mq.matches)animVB(DEF())}
+const fit=()=>{$("bgimg").setAttribute("href",mq.matches?"fondo-m.webp":"fondo.webp");setVB(DEF());if(!document.body.classList.contains("open"))$("ghost").style.transform=rest()};
+fit(); mq.addEventListener("change",fit);
+if(location.search.indexOf("og")>-1)document.body.classList.add("og"); // modo captura para la imagen de vista previa
+RACKS.forEach(r=>{const b=document.createElement("button");b.style.setProperty("--c",CL[r.id]);b.innerHTML="<i></i>"+r.n;b.onclick=()=>userOpen(r.id);$("chips").appendChild(b)});
+
+
+/* ---- ENLACES DIRECTOS (#cursos, #lista) y vista Mapa/Lista ---- */
+let view="map",hlock=false;
+function setHash(h){if(hlock||location.hash.slice(1)===h)return;history.pushState(null,"",location.pathname+location.search+(h?"#"+h:""))}
+function userOpen(id){openRack(id);setHash(id)}
+function setView(v){
+  view=v;document.body.classList.toggle("lv",v==="list");
+  $("viewBtn").innerHTML=v==="list"?'<span class="ic">◈</span><span class="lg"> Mapa</span>':'<span class="ic">☰</span><span class="lg"> Lista</span>';
+  if(v==="list"){closeP();stopTour()}
+}
+$("viewBtn").onclick=()=>{setView(view==="map"?"list":"map");setHash(view==="list"?"lista":"")};
+function route(){hlock=true;try{const h=location.hash.slice(1);
+  if(h==="lista")setView("list");else{setView("map");if(nodes[h])openRack(h);else closeP()}}finally{hlock=false}}
+addEventListener("popstate",route);
+
+// vista en lista: una tarjeta por área, con sus grupos desplegables
+(()=>{
+  const cards=$("cards");
+  RACKS.forEach(r=>{
+    const sec=document.createElement("section");sec.className="card";sec.style.setProperty("--c",CL[r.id]);
+    const h=document.createElement("h2");h.textContent=r.t;const p=document.createElement("p");p.textContent=r.lead;sec.append(h,p);
+    const groups=[];r.items.forEach(it=>{const g=it[3]||"";let o=groups.find(x=>x.g===g);if(!o)groups.push(o={g,items:[]});o.items.push(it)});
+    groups.forEach((o,gi)=>{
+      const ul=document.createElement("ul");
+      o.items.forEach(([a,b,u])=>{const li=document.createElement("li");li.dataset.t=(a+" "+b).toLowerCase();li.appendChild(linkEl(a,b,u,true));ul.appendChild(li)});
+      if(o.g&&(groups.length>1)){const d=document.createElement("details");if(gi===0)d.open=true;d.dataset.o=gi===0?"1":"";
+        const sm=document.createElement("summary");sm.textContent=o.g;d.append(sm,ul);sec.appendChild(d)}
+      else sec.appendChild(ul);
+    });
+    cards.appendChild(sec);
+  });
+})();
+function listFilter(raw){
+  const q=raw.toLowerCase(),blog=$("lvblog");
+  document.querySelectorAll("#cards .card").forEach(c=>{
+    let any=false;
+    c.querySelectorAll("li").forEach(li=>{const ok=!q||li.dataset.t.includes(q)||c.querySelector("h2").textContent.toLowerCase().includes(q);li.hidden=!ok;if(ok)any=true});
+    c.querySelectorAll("details").forEach(d=>{const vis=[...d.querySelectorAll("li")].some(li=>!li.hidden);d.hidden=!vis;d.open=q?vis:d.dataset.o==="1"});
+    c.hidden=!any;
+  });
+  if(q){blog.hidden=false;blog.innerHTML="";const a=linkEl("Buscar «"+raw+"» en todo el blog →","","https://www.unfantasmaenelsistema.com/?s="+encodeURIComponent(raw));a.removeChild(a.lastChild);blog.appendChild(a)}
+  else blog.hidden=true;
+}
+
+/* ---- ¿POR DÓNDE EMPIEZO? ---- */
+const GUIDE=[
+ {t:"Quiero aprender",d:"Cursos y laboratorios gratis, de cero a avanzado",c:"#3dffb0",racks:["academy","cursos"],open:"academy"},
+ {t:"Soy docente",d:"Cursos, simuladores y retos para llevar a clase",c:"#4da3ff",racks:["academy","cursos","apps"],open:"apps"},
+ {t:"Busco una herramienta",d:"Apps en el navegador o utilidades para Windows",c:"#b673ff",racks:["apps","tienda","github"],open:"apps"},
+ {t:"Quiero jugar",d:"Arcades, escape rooms y retos CTF",c:"#ff5ea8",racks:["juegos"],open:"juegos"}
+];
+let lastFocus=null;
+function openGuide(){lastFocus=document.activeElement;$("guide").hidden=false;$("gopts").firstChild.focus()}
+function closeGuide(){$("guide").hidden=true;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+GUIDE.forEach(o=>{const b=document.createElement("button");b.style.setProperty("--c",o.c);b.innerHTML="<b></b><span></span>";b.firstChild.textContent=o.t;b.lastChild.textContent=o.d;
+  b.onclick=()=>{$("guide").hidden=true;
+    if(view==="list")setView("map");
+    userOpen(o.open);
+    Object.entries(nodes).forEach(([id,n])=>{const hit=o.racks.includes(id);n.g.classList.toggle("match",hit);n.g.classList.toggle("dim",!hit)})};
+  $("gopts").appendChild(b)});
+$("guideBtn").onclick=openGuide;
+document.querySelector(".gclose").onclick=closeGuide;
+$("guide").addEventListener("click",e=>{if(e.target===$("guide"))closeGuide()});
+
+/* ---- TERMINAL ESCONDIDA (tecla ` , F2 o el rack ???) ---- */
+const tout=$("tout"),tcmd=$("tcmd");let cwd="~",hist=[],hi=0;
+function tprint(t,c){const d=document.createElement("div");d.textContent=t;if(c)d.className=c;tout.appendChild(d);tout.scrollTop=tout.scrollHeight}
+function openTerm(){if(!$("term").hidden)return;$("term").hidden=false;if(!tout.childNodes.length){tprint("Un Fantasma en el Sistema · consola del mapa","dim");tprint("Escribe help para ver los comandos.","dim")}tcmd.focus()}
+function closeTerm(){$("term").hidden=true}
+$("tclose").onclick=closeTerm;
+const findRack=s=>{s=(s||"").toLowerCase();return RACKS.find(r=>r.id===s||r.n.toLowerCase()===s||r.t.toLowerCase().startsWith(s))};
+const allItems=()=>RACKS.flatMap(r=>r.items.map(it=>({r,it})));
+function setCwd(c){cwd=c;$("tps").textContent="ghost@sistema:"+c+"$"}
+function termRun(line){
+  tprint("ghost@sistema:"+cwd+"$ "+line,"cmd");
+  const parts=line.trim().split(/\s+/),c=(parts[0]||"").toLowerCase(),arg=parts.slice(1).join(" ");
+  const here=cwd==="~"?null:findRack(cwd);
+  switch(c){
+   case"":break;
+   case"help":["Comandos:","  ls [área]      lista las áreas o los enlaces de un área","  cd <área>      entra en un área y abre su panel (cd .. para salir)","  open <n|texto> abre el enlace nº n del área actual, o el primero que coincida","  search <texto> busca en todo el mapa","  nmap           escanea la sala","  lista | mapa   cambia de vista","  clear · exit   limpia / cierra","  ¿Algo más? Prueba cat flag.txt"].forEach(l=>tprint(l));break;
+   case"ls":{const r=arg?findRack(arg):here;
+     if(arg&&!r){tprint("ls: no existe «"+arg+"»","err");break}
+     if(r){let g="";r.items.forEach((it,i)=>{if(it[3]&&it[3]!==g){g=it[3];tprint("— "+g,"dim")}tprint(String(i+1).padStart(3)+"  "+it[0])})}
+     else RACKS.forEach(x=>tprint(x.id.padEnd(11)+x.t));break}
+   case"cd":if(!arg||arg===".."||arg==="~"){setCwd("~");break}
+     {const r=findRack(arg);if(!r){tprint("cd: no existe «"+arg+"»","err");break}setCwd(r.id);if(view==="list")setView("map");userOpen(r.id);tprint("→ "+r.t,"dim")}break;
+   case"open":{let url=null,name="";
+     if(/^\d+$/.test(arg)&&here){const it=here.items[+arg-1];if(it){url=it[2];name=it[0]}}
+     else if(arg){const r=findRack(arg);if(r&&r.id===arg.toLowerCase()){setCwd(r.id);userOpen(r.id);tprint("→ "+r.t,"dim");break}
+       const m=allItems().find(x=>x.it[0].toLowerCase().includes(arg.toLowerCase()));if(m){url=m.it[2];name=m.it[0]}}
+     if(!url){tprint("open: no encuentro «"+arg+"»","err");break}
+     if(url==="#terminal"){tprint("Ya estás aquí.","dim");break}
+     tprint("Abriendo "+name+"…","dim");window.open(url,"_blank","noopener");break}
+   case"search":case"grep":{if(!arg){tprint("uso: search <texto>","err");break}
+     const q=arg.toLowerCase(),m=allItems().filter(x=>(x.it[0]+" "+x.it[1]).toLowerCase().includes(q));
+     if(!m.length){tprint("Sin resultados. Prueba en el blog: "+WEB+"/?s="+encodeURIComponent(arg),"dim");break}
+     m.slice(0,15).forEach(x=>tprint(x.r.id.padEnd(10)+x.it[0]));if(m.length>15)tprint("… y "+(m.length-15)+" más","dim");break}
+   case"nmap":tprint("Starting scan of ghost-room…","dim");RACKS.forEach((x,i)=>setTimeout(()=>tprint("  "+x.id.padEnd(11)+"up   "+x.items.length+" enlaces"),90*(i+1)));setTimeout(()=>tprint("Scan done: "+RACKS.length+" hosts up","dim"),90*(RACKS.length+2));break;
+   case"whoami":tprint("un fantasma en el sistema");break;
+   case"pwd":tprint("/sala/"+(cwd==="~"?"":cwd));break;
+   case"ping":tprint("64 bytes from fantasma: icmp_seq=1 ttl=0 time=0.0 ms (no se deja cazar)");break;
+   case"sudo":tprint("ghost no figura en sudoers. Este incidente será reportado al fantasma.","err");break;
+   case"cat":if(arg==="flag.txt"){tprint("GHOST{la_consola_del_mapa}")}else tprint("cat: "+(arg||"")+": no existe","err");break;
+   case"lista":setView("list");setHash("lista");tprint("Vista en lista.","dim");break;
+   case"mapa":setView("map");setHash("");tprint("Vista de mapa.","dim");break;
+   case"clear":tout.innerHTML="";break;
+   case"exit":case"quit":closeTerm();break;
+   default:tprint(c+": comando no encontrado. Escribe help.","err");
+  }
+}
+tcmd.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){const v=tcmd.value;tcmd.value="";if(v.trim()){hist.push(v);hi=hist.length}termRun(v)}
+  else if(e.key==="ArrowUp"){if(hi>0){hi--;tcmd.value=hist[hi];e.preventDefault()}}
+  else if(e.key==="ArrowDown"){if(hi<hist.length){hi++;tcmd.value=hist[hi]||"";e.preventDefault()}}
+  else if(e.key==="Tab"){e.preventDefault();const m=tcmd.value.match(/^(\S+)\s+(\S*)$/);if(m){const r=RACKS.find(x=>x.id.startsWith(m[2].toLowerCase()));if(r)tcmd.value=m[1]+" "+r.id}}
+});
+addEventListener("keydown",e=>{
+  const typing=/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||"");
+  if(e.key==="F2"||(!typing&&(e.key==="`"||e.code==="Backquote"||(e.key==="Dead"&&e.code==="BracketLeft")))){e.preventDefault();$("term").hidden?openTerm():closeTerm()}
+});
+
+setView("map");
+if(location.hash)route();
+
+
+/* ---- EXTRAS ---- */
+// 1) Marca «Nuevo»: edita estas dos listas a mano cuando añadas algo reciente
+const NEW_RACKS=["cursos","apps"], NEW_ITEMS=["GhostWiFi","GhostWiFiLab"];
+NEW_RACKS.forEach(id=>{const n=nodes[id];if(!n)return;
+  const lg=el("g",{class:"newtag"},labelsG);
+  el("rect",{x:n.cx+34,y:n.cy-34,width:48,height:16,rx:8,fill:"#ff4d5e"},lg);
+  const t=el("text",{x:n.cx+58,y:n.cy-22.5,"text-anchor":"middle",style:"font:700 10px ui-monospace,Consolas,monospace;fill:#fff;letter-spacing:.5px"},lg);t.textContent="NUEVO"});
+{const _le=linkEl;linkEl=function(a,b,u,sm){const an=_le(a,b,u,sm);
+  if(NEW_ITEMS.indexOf(a)>-1){const e=document.createElement("em");e.className="nw";e.textContent="NUEVO";an.firstChild.appendChild(e)}
+  return an}}
+
+// 2) Partículas de datos que suben de cada rack (muy tenues)
+{const parts=el("g",{"pointer-events":"none"});racksG.after(parts);
+ RACKS.forEach((r,i)=>{const n=nodes[r.id];
+  for(let k=0;k<3;k++)el("circle",{class:"part",cx:n.cx-40+k*38+(i%3)*4,cy:n.cy+14,r:1.8,fill:CL[r.id],style:`--dx:${(k-1)*10}px;animation-delay:-${((i*1.3+k*1.7)%5).toFixed(1)}s;animation-duration:${4.2+((i+k)%3)*.8}s`},parts)})}
+
+// 3) Vista previa al pasar el ratón
+{const tip=$("tip");
+ RACKS.forEach(r=>{const g=nodes[r.id].g;
+  g.addEventListener("mouseenter",()=>{if(cur===r.id||view==="list")return;
+   tip.style.setProperty("--acc",CL[r.id]);tip.innerHTML="";
+   const b=document.createElement("b");b.textContent=r.t;tip.appendChild(b);
+   r.items.slice(0,3).forEach(it=>{const s=document.createElement("span");s.textContent="• "+it[0];tip.appendChild(s)});
+   const i=document.createElement("i");i.textContent="Clic para abrir";tip.appendChild(i);tip.classList.add("on")});
+  g.addEventListener("mousemove",e=>{tip.style.left=Math.min(innerWidth-280,e.clientX+16)+"px";tip.style.top=Math.min(innerHeight-120,e.clientY+14)+"px"});
+  g.addEventListener("mouseleave",()=>tip.classList.remove("on"));
+  g.addEventListener("click",()=>tip.classList.remove("on"))})}
+
+// 4) Paralaje suave con el ratón (solo escritorio, sin reduced-motion)
+if(matchMedia("(hover:hover) and (min-width:761px)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5,d=document.documentElement.style;
+  d.setProperty("--bx",(-x*18).toFixed(1)+"px");d.setProperty("--by",(-y*12).toFixed(1)+"px");
+  d.setProperty("--rx",(x*8).toFixed(1)+"px");d.setProperty("--ry",(y*5).toFixed(1)+"px")})}
+
+// 5) Sonido opcional (apagado por defecto): zumbido de sala, clic y sirena
+let AC=null,hum=null,snd=false;
+function sndOn(){
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}
+  if(AC.state==="suspended")AC.resume();
+  if(!hum){const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);
+    [50,100.4,150.7].forEach((f,i)=>{const o=AC.createOscillator();o.type="sine";o.frequency.value=f;const og=AC.createGain();og.gain.value=[.5,.25,.12][i];o.connect(og);og.connect(g);o.start()});
+    hum=g}
+  hum.gain.setTargetAtTime(.035,AC.currentTime,.4);
+}
+function sndOff(){if(hum)hum.gain.setTargetAtTime(0,AC.currentTime,.2)}
+function beep(f=880,ms=70,v=.06){if(!snd||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+  o.type="square";o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+ms/1000+.02)}
+function siren(sec){if(!snd||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+  o.type="sawtooth";g.gain.setValueAtTime(.04,t);g.gain.linearRampToValueAtTime(0,t+sec);o.connect(g);g.connect(AC.destination);
+  for(let k=0;k<sec*2;k++)o.frequency.linearRampToValueAtTime(k%2?620:940,t+(k+1)*.5);o.start(t);o.stop(t+sec)}
+$("sndBtn").onclick=()=>{snd=!snd;const b=$("sndBtn");b.setAttribute("aria-pressed",snd);b.textContent=snd?"🔊":"🔇";
+  b.setAttribute("aria-label",snd?"Sonido activado":"Sonido desactivado");b.title=snd?"Sonido (encendido)":"Sonido (apagado)";
+  if(snd){sndOn();beep(660,90)}else sndOff()};
+{const _uo=userOpen;userOpen=function(id){beep(880,60);_uo(id)}}
+
+// 6) Alerta roja: tres clics seguidos al fantasma
+{let clicks=[],al=null;
+ $("swing").addEventListener("click",()=>{const t=Date.now();clicks=clicks.filter(x=>t-x<1800);clicks.push(t);
+  if(clicks.length>=3){clicks=[];document.body.classList.add("alert");siren(4);clearTimeout(al);al=setTimeout(()=>document.body.classList.remove("alert"),4500)}})}
+
+// 7) Teclado: «/» busca, ← → cambian de rack
+addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const tag=(e.target.tagName||"").toLowerCase(), typing=tag==="input"||tag==="textarea";
+  if(typing||!$("term").hidden||!$("guide").hidden)return;
+  if(e.key==="/"){e.preventDefault();$("q").focus();return}
+  if(view==="list")return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();
+    const ids=RACKS.map(r=>r.id),i=ids.indexOf(cur),n=e.key==="ArrowRight"?(i+1)%ids.length:(i<=0?ids.length-1:i-1);
+    userOpen(ids[n]);nodes[ids[n]].g.focus({preventScroll:true})}
+});
+
+/* ---- LISTA PLANA (SEO/accesibilidad) ---- */
+$("flat").innerHTML=RACKS.map(r=>`<span class="fh">${r.t}:</span> `+r.items.map(([a,,u])=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`).join(" · ")).join("<br>");
+</script>
+</body>
+</html>
